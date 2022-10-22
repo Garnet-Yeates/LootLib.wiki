@@ -306,32 +306,6 @@ public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 }
 ```
 
-### Examples
-```cs
-public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
-{
-    // Any rule that isn't a root (top-level) rule will be found
-    LootPredicate<IItemDropRule> findRuleWithParent = rule => rule.HasParentRule();
-
-    // Any CommonDrop that isn't a root (top-level) rule will be found
-    LootPredicate<CommonDrop> findCommonDropWithParent = rule => rule.HasParentRule();
-
-    // Any non top-level, nested CommonDrop will be found
-    LootPredicate<CommonDrop> findNestedCommon = rule => rule.HasParentRule() && rule.IsNested();
-
-    // Any non top-level, chained CommonDrop will be found
-    LootPredicate<CommonDrop> findChainedCommon = rule => rule.HasParentRule() && rule.IsChained();
-
-    // Any OneFromOptionsDropRule containing ItemID.Frostbrand in its itemIds array will be found
-    LootPredicate<OneFromOptionsDropRule> findFrostbrand = r => r.ContainsOption(ItemID.Frostbrand);
-
-    // Any OneFromOptionsDropRule will be found
-    LootPredicate<OneFromOptionsDropRule> findOptions = rule => true;
-    
-    // Then plug these into RecursiveRemove or RecursiveFind methods, such as RemoveRule / HasRule, etc
-}
-```
-
 ## Recursive Removing
 The following extension methods have been added to `ILoot` and `IItemDropRule` for recursive removing.
 
